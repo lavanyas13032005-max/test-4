@@ -1,0 +1,8 @@
+{
+  "name": "error-project-node",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "@sentry/node": "^8.0.0" }
+}
