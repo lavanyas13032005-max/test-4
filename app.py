@@ -7,8 +7,7 @@ INVENTORY = {"apple": 5, "banana": 0}
 
 
 def validate_inventory(item):
-    if INVENTORY.get(item, 0) <= 0:
-        raise RuntimeError(f"No inventory for item: {item}")
+    return INVENTORY.get(item, 0) > 0
 
 
 def send_pagerduty_alert(summary, stack):
@@ -37,7 +36,8 @@ def send_pagerduty_alert(summary, stack):
 
 if __name__ == "__main__":
     try:
-        validate_inventory("test-item-123")
+        if not validate_inventory("test-item-123"):
+            print("Item out of stock: test-item-123")
     except Exception as ex:
         send_pagerduty_alert(str(ex), traceback.format_exc())
         raise
