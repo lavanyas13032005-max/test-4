@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In</title>
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+  <main class="auth-wrapper">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <header class="auth-header">
+        <h1 id="login-heading">Welcome back</h1>
+        <p class="auth-subtitle">Sign in to your account to continue</p>
+      </header>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            required
+            aria-describedby="email-error"
+          />
+          <span class="error-message" id="email-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="password">Password</label>
+            <a href="#forgot-password" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+              minlength="6"
+              aria-describedby="password-error"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              class="toggle-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+          <span class="error-message" id="password-error" role="alert"></span>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember" name="remember" />
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <button type="submit" id="submit-btn" class="submit-btn">
+          Sign in
+        </button>
+
+        <div id="form-status" class="form-status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
