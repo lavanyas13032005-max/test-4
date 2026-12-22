@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Fresh, delicious food delivered to your door." />
+  <title>Tasty Bites – Food Delivery</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#menu">Skip to menu</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="logo">Tasty<span>Bites</span></a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="nav-menu" class="nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="cart-button" id="cart-toggle" aria-label="Open cart">
+          Cart <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <h1>Fresh food, delivered hot.</h1>
+        <p>Handcrafted burgers, bowls, pizzas and desserts made with local ingredients.</p>
+        <a href="#menu" class="btn btn-primary">Order now</a>
+      </div>
+    </section>
+
+    <section id="menu" class="section">
+      <div class="container">
+        <h2>Our Menu</h2>
+        <div class="filters" role="group" aria-label="Filter menu by category">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="mains">Mains</button>
+          <button class="filter-btn" data-filter="sides">Sides</button>
+          <button class="filter-btn" data-filter="desserts">Desserts</button>
+          <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <section id="about" class="section section-alt">
+      <div class="container about">
+        <div>
+          <h2>About Tasty Bites</h2>
+          <p>We started in a small kitchen with one simple idea: food should be fresh, honest and fast. Every dish is cooked to order using ingredients from local farms.</p>
+          <ul class="features">
+            <li>Cooked to order</li>
+            <li>Locally sourced produce</li>
+            <li>Delivery in 30 minutes or less</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact">
+        <div>
+          <h2>Contact Us</h2>
+          <p>Questions or catering enquiries? Send us a message.</p>
+          <p><strong>Phone:</strong> (555) 123-4567<br /><strong>Email:</strong> hello@tastybites.example<br /><strong>Hours:</strong> 10am – 11pm daily</p>
+        </div>
+        <form id="contact-form" class="card form" novalidate>
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" required autocomplete="name" />
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" required autocomplete="email" />
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="4" required></textarea>
+          <p class="form-error" id="contact-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary">Send message</button>
+          <p class="form-success" id="contact-success" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart" id="cart" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your Order</h2>
+      <button class="icon-btn" id="cart-close" aria-label="Close cart">&times;</button>
+    </div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <p class="cart-empty" id="cart-empty">Your cart is empty.</p>
+    <div class="cart-footer">
+      <p class="cart-total">Total: <strong id="cart-total">$0.00</strong></p>
+      <button class="btn btn-primary full" id="checkout-btn" disabled>Checkout</button>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay" hidden></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="year"></span> Tasty Bites. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
